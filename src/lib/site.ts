@@ -12,6 +12,8 @@ export const SITE = {
   killerShrekMathUrl: 'https://killershrekmath.vercel.app/',
   /** 루키들의 수학몰 — 고1·고3 학력평가와 평가원 기출 2~3점 문항을 시험처럼 풀고 바로 채점 */
   rookieShrekMathUrl: 'https://rookieshrekmath.vercel.app/',
+  /** 헌터들의 수학몰 — 공통수학1 풀이 속에 숨은 오개념을 찾아 포획하는 진단 게임 */
+  hunterShrekMathUrl: 'https://huntershrekmath.vercel.app/',
   /** ShrekMath Game — 한 판 1분짜리 중고등 수학 게임 모음 (징검다리·두더지·그래프 사진관 등) */
   gameUrl: 'https://shrekmath-game.vercel.app/',
   /** Square Hunter — 합이 TARGET 이 되는 네모를 모두 세는 팀 대항 수학 게임 (진행 화면·학생 참가·혼자 하기) */

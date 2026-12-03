@@ -18,6 +18,7 @@ export default function LinksPage() {
             <LinkCard name="Shrek Edu Insight" url={SITE.newsUrl} desc="오늘의 수학, 수업이 되는 뉴스" />
             <LinkCard name="킬러들의 수학몰" url={SITE.killerShrekMathUrl} desc="수능 킬러 문항 분석 · 대학별 수리논술 · 일본 대학 입시 수학" />
             <LinkCard name="루키들의 수학몰" url={SITE.rookieShrekMathUrl} desc="고1·고3 학력평가와 평가원 기출의 2~3점 문항을 시험처럼 풀고 바로 채점" />
+            <LinkCard name="헌터들의 수학몰" url={SITE.hunterShrekMathUrl} desc="공통수학1 풀이 속에 숨은 오개념 60마리를 찾아 포획 · 틀린 줄 조준 → 정체 → 바른 풀이 → 확인 문제" />
             <LinkCard name="ShrekMath Game" url={SITE.gameUrl} desc="한 판 1분! 쉽고 짧은 중고등 수학 게임 20여 종 (징검다리·두더지·그래프 사진관 등)" />
             <LinkCard name="Square Hunter" url={SITE.squareHuntUrl} desc="합이 TARGET이 되는 네모를 모두 찾는 팀 대항 수학 게임 (진행 화면 · 학생 참가 · 혼자 하기)" />
             <LinkCard name="제로팡" url={SITE.zeroPangUrl} desc="이웃한 숫자 블록을 이어 합이 0이 되면 팡! 1분 정수 덧셈 퍼즐 (쉬움~영재)" />

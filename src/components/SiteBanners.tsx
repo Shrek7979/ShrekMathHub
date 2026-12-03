@@ -6,6 +6,7 @@ import gameShot from '@/assets/sites/game.jpg'
 import greensoriShot from '@/assets/sites/greensori.jpg'
 import killerShot from '@/assets/sites/killer.jpg'
 import rookieShot from '@/assets/sites/rookie.jpg'
+import hunterShot from '@/assets/sites/hunter.jpg'
 import newsShot from '@/assets/sites/news.jpg'
 import squareShot from '@/assets/sites/square.jpg'
 import zeropangShot from '@/assets/sites/zeropang.jpg'
@@ -49,6 +50,14 @@ const SITES: Site[] = [
     desc: '고1·고3 학력평가 · 평가원 기출 2~3점 문항을 시험처럼 풀고 바로 채점',
     shot: rookieShot,
     className: 'from-sky-700 to-emerald-500',
+  },
+  {
+    href: SITE.hunterShrekMathUrl,
+    icon: '🏹',
+    name: '헌터들의 수학몰',
+    desc: '공통수학1 풀이 속 오개념을 찾아 포획하는 진단 게임',
+    shot: hunterShot,
+    className: 'from-emerald-900 to-orange-500',
   },
   {
     href: SITE.greensoriUrl,
