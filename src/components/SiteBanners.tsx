@@ -7,6 +7,7 @@ import greensoriShot from '@/assets/sites/greensori.jpg'
 import killerShot from '@/assets/sites/killer.jpg'
 import rookieShot from '@/assets/sites/rookie.jpg'
 import hunterShot from '@/assets/sites/hunter.jpg'
+import nonsulShot from '@/assets/sites/nonsul.jpg'
 import newsShot from '@/assets/sites/news.jpg'
 import squareShot from '@/assets/sites/square.jpg'
 import zeropangShot from '@/assets/sites/zeropang.jpg'
@@ -58,6 +59,14 @@ const SITES: Site[] = [
     desc: '공통수학1 풀이 속 오개념을 찾아 포획하는 진단 게임',
     shot: hunterShot,
     className: 'from-emerald-900 to-orange-500',
+  },
+  {
+    href: SITE.nonsulBankUrl,
+    icon: '📝',
+    name: '수리논술 문제은행',
+    desc: '2020~2027 대학별 모의·수시 논술 문제와 해설 PDF',
+    shot: nonsulShot,
+    className: 'from-blue-800 to-indigo-500',
   },
   {
     href: SITE.greensoriUrl,

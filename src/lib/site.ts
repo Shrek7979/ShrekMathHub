@@ -14,6 +14,8 @@ export const SITE = {
   rookieShrekMathUrl: 'https://rookieshrekmath.vercel.app/',
   /** 헌터들의 수학몰 — 공통수학1 풀이 속에 숨은 오개념을 찾아 포획하는 진단 게임 */
   hunterShrekMathUrl: 'https://huntershrekmath.vercel.app/',
+  /** 수리논술 문제은행 — 2020~2027 대학별 모의·수시 논술 문제와 해설 PDF 모음 */
+  nonsulBankUrl: 'https://suri-nonsul-two.vercel.app/',
   /** ShrekMath Game — 한 판 1분짜리 중고등 수학 게임 모음 (징검다리·두더지·그래프 사진관 등) */
   gameUrl: 'https://shrekmath-game.vercel.app/',
   /** Square Hunter — 합이 TARGET 이 되는 네모를 모두 세는 팀 대항 수학 게임 (진행 화면·학생 참가·혼자 하기) */
