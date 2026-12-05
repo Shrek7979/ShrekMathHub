@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, useEffect, useState } from 'react'
 import { Gate } from '@/components/Gate'
-import { POST_LIST_COLUMNS, PostItem } from '@/components/ListItems'
+import { BoardPostCard, boardStyle } from '@/components/BoardList'
+import { POST_LIST_COLUMNS } from '@/components/ListItems'
 import { Empty, LoadError, Spinner } from '@/components/ui'
 import { BOARD_CATEGORIES, NOTICE } from '@/lib/curriculum'
 import { appendNew, POST_SEARCH_FIELDS, searchFilters } from '@/lib/format'
@@ -99,19 +100,53 @@ function Board() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="page-title">게시판</h1>
-        <Link href={`/board/new${category ? `?category=${encodeURIComponent(category)}` : ''}`} className="btn-primary">
-          글쓰기
-        </Link>
+      {/* 머리: 색이 도는 배너 + 글쓰기 */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-teal-500 px-6 py-7 text-white shadow-lg sm:px-8">
+        <span className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full bg-white/10" aria-hidden />
+        <span className="pointer-events-none absolute -bottom-16 right-24 h-36 w-36 rounded-full bg-amber-300/20" aria-hidden />
+        <span className="pointer-events-none absolute right-6 top-4 select-none text-5xl opacity-30 sm:text-6xl" aria-hidden>
+          ∑ π √
+        </span>
+        <div className="relative flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-white/80">선생님들의 이야기 광장</p>
+            <h1 className="mt-1 text-3xl font-extrabold tracking-tight">게시판</h1>
+            <p className="mt-1.5 text-sm text-white/85">
+              수업 고민, 평가 아이디어, 연수 소식까지 편하게 나눠요
+              {items !== null && <span className="ml-2 rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold">{total}개의 글</span>}
+            </p>
+          </div>
+          <Link
+            href={`/board/new${category ? `?category=${encodeURIComponent(category)}` : ''}`}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-700 shadow-md transition hover:-translate-y-0.5 hover:shadow-xl"
+          >
+            ✏️ 글쓰기
+          </Link>
+        </div>
       </div>
 
+      {/* 분류: 고르면 그 분류 색으로 채워짐 */}
       <div className="mt-5 flex flex-wrap gap-2">
-        {['', NOTICE, ...BOARD_CATEGORIES].map((c) => (
-          <button key={c || 'all'} onClick={() => setParam({ category: c })} className={`chip ${category === c ? 'chip-on' : ''}`}>
-            {c === NOTICE ? '📢 공지' : c || '전체'}
-          </button>
-        ))}
+        {['', NOTICE, ...BOARD_CATEGORIES].map((c) => {
+          const on = category === c
+          const st = c ? boardStyle(c) : null
+          return (
+            <button
+              key={c || 'all'}
+              onClick={() => setParam({ category: c })}
+              className={`inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition hover:-translate-y-0.5 ${
+                on
+                  ? st
+                    ? st.chip
+                    : 'border-brand-600 bg-gradient-to-r from-brand-600 to-teal-500 text-white shadow-md shadow-brand-200'
+                  : 'border-slate-200 bg-white text-slate-600 shadow-sm hover:border-slate-300 hover:text-slate-900'
+              }`}
+            >
+              <span aria-hidden>{st ? st.icon : '✨'}</span>
+              {c === NOTICE ? '공지' : c || '전체'}
+            </button>
+          )
+        })}
       </div>
 
       <form
@@ -121,14 +156,25 @@ function Board() {
         }}
         className="mt-3 flex gap-2"
       >
-        <input className="input" type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="제목·내용에서 찾기" />
-        <button className="btn-secondary shrink-0">찾기</button>
+        <div className="relative flex-1">
+          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden>
+            🔍
+          </span>
+          <input
+            className="input rounded-full pl-9"
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="제목·내용에서 찾기"
+          />
+        </div>
+        <button className="btn-secondary shrink-0 rounded-full">찾기</button>
       </form>
 
       {notices.length > 0 && (
-        <ul className="card mt-4 divide-y divide-slate-100 overflow-hidden border-amber-200">
+        <ul className="mt-4 space-y-2">
           {notices.map((p) => (
-            <PostItem key={p.id} p={p} />
+            <BoardPostCard key={p.id} p={p} />
           ))}
         </ul>
       )}
@@ -163,9 +209,9 @@ function Board() {
           </Empty>
         ) : (
           <>
-            <ul className="card divide-y divide-slate-100 overflow-hidden">
+            <ul className="space-y-2">
               {items.map((p) => (
-                <PostItem key={p.id} p={p} />
+                <BoardPostCard key={p.id} p={p} />
               ))}
             </ul>
             {items.length < total && (
