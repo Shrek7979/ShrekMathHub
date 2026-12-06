@@ -63,7 +63,7 @@ const SITES: Site[] = [
   {
     href: SITE.nonsulBankUrl,
     icon: '📝',
-    name: '수리논술 문제은행',
+    name: '수리논술 아카이브',
     desc: '2020~2027 대학별 모의·수시 논술 문제와 해설 PDF',
     shot: nonsulShot,
     className: 'from-blue-800 to-indigo-500',

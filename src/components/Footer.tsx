@@ -34,7 +34,7 @@ export function Footer() {
             오개념 진단 · 헌터들의 수학몰 ↗
           </a>
           <a href={SITE.nonsulBankUrl} target="_blank" rel="noopener noreferrer" className="hover:text-slate-800">
-            대학별 논술 기출 · 수리논술 문제은행 ↗
+            대학별 논술 기출 · 수리논술 아카이브 ↗
           </a>
           <a href={SITE.gameUrl} target="_blank" rel="noopener noreferrer" className="hover:text-slate-800">
             수학 게임 · ShrekMath Game ↗
