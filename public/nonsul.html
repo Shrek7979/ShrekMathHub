@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="수리논술 아카이브 · 2020–2027 대학별 수리논술 모의·수시 문제와 해설을 한곳에서 찾아 내려받기">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
+<title>수리논술 아카이브 · 대학별 기출 모음</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231e3a8a'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>論</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 왼쪽 대학 목록, 오른쪽 선택 대학의 연도별 문항표. 좁은 화면에서는 대학 목록이 가로로 넘기는 띠가 된다 */
+:root{
+  /* 흰 바탕·검정 글자를 기본으로, 색은 의미가 있는 곳(문제=파랑, 해설=초록, 선택=남색)에만 쓴다 */
+  --bg:#f4f5f7; --panel:#ffffff; --fg:#111111; --muted:#374151; --line:#cfd4dc; --line-soft:#e5e7eb;
+  --head:#ffffff; --head-fg:#111111; --head-line:#1e3a8a;
+  --q:#1d4ed8; --q-fg:#ffffff; --a:#047857; --a-fg:#ffffff;
+  --sel:#1e3a8a; --sel-fg:#ffffff; --hover:#eef2ff;
+  --mock:#92400e; --mock-bg:#fef3c7; --susi:#1e3a8a; --susi-bg:#e0e7ff;
+  --zebra:#fafafa; --labbg:#f8fafc;
+  --sans:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1115; --panel:#181b21; --fg:#f3f4f6; --muted:#d1d5db; --line:#3a3f4b; --line-soft:#2a2e37;
+  --head:#181b21; --head-fg:#f3f4f6; --head-line:#93b4ff;
+  --q:#93b4ff; --q-fg:#0b1530; --a:#6ee7b7; --a-fg:#05261a;
+  --sel:#93b4ff; --sel-fg:#0b1530; --hover:#232838;
+  --mock:#fcd34d; --mock-bg:#3b2f12; --susi:#c7d2fe; --susi-bg:#252c4a;
+  --zebra:#1c1f26; --labbg:#1c1f26; color-scheme:dark}}
+html{font-size:112.5%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+:focus-visible{outline:3px solid var(--q);outline-offset:2px}
+
+/* 머리띠 */
+.top{background:var(--head);color:var(--head-fg);border-top:6px solid var(--head-line);border-bottom:1px solid var(--line)}
+.top .in{max-width:1200px;margin:0 auto;padding:26px max(18px,env(safe-area-inset-left,0px)) 22px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+h1{margin:0;font-size:2rem;line-height:1.2;letter-spacing:-.02em;font-weight:800}
+.home{display:block;font-size:.85rem;font-weight:600;letter-spacing:0;color:var(--q);text-decoration:none;margin-bottom:6px}
+.home:hover{text-decoration:underline}
+h1 small{display:block;font-size:.95rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:6px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stats span{background:var(--bg);border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:600;font-variant-numeric:tabular-nums}
+
+.wrap{max-width:1200px;margin:0 auto;padding:18px max(18px,env(safe-area-inset-left,0px)) 56px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.controls input,.controls select{font:inherit;font-size:1rem;color:var(--fg);background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px}
+.controls input{flex:1 1 260px;min-width:0}
+.controls input:focus,.controls select:focus{border-color:var(--q);outline:none}
+.hint{font-size:.9rem;color:var(--muted);margin:-8px 0 14px}
+
+.grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+.unis{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px}
+.uni{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:1rem;font-weight:500;color:var(--fg);background:none;border:0;border-radius:8px;padding:9px 12px;cursor:pointer}
+.uni:hover{background:var(--hover)}
+.uni[aria-current="true"]{background:var(--sel);color:var(--sel-fg);font-weight:700}
+.uni .n{font-size:.82rem;font-weight:600;font-variant-numeric:tabular-nums;min-width:2.2em;text-align:center;padding:1px 7px;border-radius:999px;background:var(--line-soft);color:var(--muted)}
+.uni[aria-current="true"] .n{background:rgba(255,255,255,.22);color:inherit}
+@media (prefers-color-scheme:dark){.uni[aria-current="true"] .n{background:rgba(0,0,0,.18)}}
+
+@media (max-width:760px){
+  body{font-size:18px}
+  html{font-size:106.25%}
+  h1{font-size:1.65rem}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .unis{position:sticky;top:0;z-index:5;max-height:none;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:0;margin:0 calc(-1 * max(18px,env(safe-area-inset-left,0px)));padding:8px max(18px,env(safe-area-inset-left,0px));border-width:0 0 1px;box-shadow:0 4px 10px rgba(0,0,0,.06)}
+  .unis::-webkit-scrollbar{display:none}
+  .uni{width:auto;flex:0 0 auto;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;white-space:nowrap}
+}
+
+main{min-width:0}
+.block{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:18px;overflow:hidden}
+.block h2{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;margin:0;padding:14px 18px;border-bottom:2px solid var(--head-line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.block h2 small{font-weight:500;color:var(--muted);font-size:.9rem}
+.yr{display:grid;grid-template-columns:132px minmax(0,1fr);border-top:1px solid var(--line)}
+.yr:first-of-type{border-top:0}
+.lab{padding:14px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;border-right:1px solid var(--line-soft);background:var(--labbg)}
+.lab b{font-size:1.35rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.kind{font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.kind.m{color:var(--mock);background:var(--mock-bg)}
+.kind.s{color:var(--susi);background:var(--susi-bg)}
+.kind{border:1px solid currentColor}
+.items{display:flex;flex-direction:column}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 16px;border-top:1px solid var(--line-soft)}
+.item:first-child{border-top:0}
+.item:nth-child(even){background:var(--zebra)}
+.item .t{flex:1 1 200px;min-width:0;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:6px 14px}
+.pair{display:inline-flex;gap:6px}
+a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.95rem;font-weight:700;min-height:40px;padding:0 14px;border-radius:8px;white-space:nowrap}
+a.q{background:var(--q);color:var(--q-fg)}
+a.a{background:var(--a);color:var(--a-fg)}
+a.btn:hover{filter:brightness(1.12);text-decoration:underline}
+a.v{color:var(--fg);font-weight:600;font-size:.88rem;min-height:40px;padding:0 10px;border:1.5px solid var(--line);border-radius:8px;display:inline-flex;align-items:center;text-decoration:none;background:var(--panel)}
+a.v:hover{border-color:var(--fg)}
+.ext{font-size:.72rem;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.04em}
+.empty{padding:28px;color:var(--muted);font-size:1.02rem}
+.note{color:var(--muted);font-size:.9rem;margin-top:26px}
+@media (max-width:540px){
+  .yr{grid-template-columns:1fr}
+  .lab{flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--line-soft);padding:10px 16px;background:var(--zebra)}
+  .item .t{flex-basis:100%}
+  .acts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pair{display:flex;gap:4px;min-width:0}
+  .pair a.btn{flex:1 1 auto;justify-content:center;padding:0 8px}
+  .pair a.v{padding:0 8px}
+  .lg{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <h1><a class="home" href="/">← ShrekMath Hub</a>수리논술 아카이브<small>대학별 기출 모음 · 2020–2027 모의·수시 문제와 해설</small></h1>
+    <div class="stats" id="stats"><span>불러오는 중…</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="controls">
+    <input id="q" type="search" placeholder="대학·계열 검색 (예: 의예, 자연계열, 고려대)" aria-label="대학·계열 검색">
+    <select id="year" aria-label="연도"><option value="">전체 연도</option></select>
+    <select id="kind" aria-label="시험 종류"><option value="">모의+수시</option><option>모의논술</option><option>수시논술</option></select>
+  </div>
+  <p class="hint">파란 <b>문제</b>·초록 <b>해설</b> 버튼은 파일을 바로 내려받고, <b>미리보기</b>는 새 창에서 엽니다.</p>
+  <div class="grid">
+    <nav class="unis" id="unis" aria-label="대학 목록"></nav>
+    <main id="main"><div class="empty">목록을 불러오는 중입니다.</div></main>
+  </div>
+  <p class="note">원본: 전진협 수리논술 연구팀 공유 시트(Google Drive 공개 파일).</p>
+</div>
+
+<script>
+let DATA=[],cur=null;
+const $=id=>document.getElementById(id);
+const dl=id=>`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
+const view=id=>`https://drive.google.com/file/d/${id}/view`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function btn(id,ext,cls,name){
+  if(!id) return '';
+  if(/^https?:/.test(id)) return `<a class="btn ${cls}" href="${esc(id)}" target="_blank" rel="noopener">▶ ${name} <span class="ext">영상</span></a>`;
+  return `<span class="pair"><a class="btn ${cls}" href="${dl(id)}" target="_blank" rel="noopener">↓ ${name} <span class="ext">${esc(ext||'')}</span></a><a class="v" href="${view(id)}" target="_blank" rel="noopener" aria-label="${name} 미리보기"><span class="lg">미리</span>보기</a></span>`;
+}
+function filtered(){
+  const q=$('q').value.trim().toLowerCase(),y=$('year').value,k=$('kind').value;
+  return DATA.filter(d=>(!y||d.y===y)&&(!k||d.k===k)&&(!q||(d.u+' '+d.l+' '+d.k).toLowerCase().includes(q)));
+}
+function render(){
+  const f=filtered(),by={};
+  f.forEach(d=>(by[d.u]=by[d.u]||[]).push(d));
+  const names=Object.keys(by).sort((a,b)=>a.localeCompare(b,'ko'));
+  const files=f.reduce((s,d)=>s+(d.q?1:0)+(d.a?1:0),0);
+  $('stats').innerHTML=`<span>대학 ${names.length}</span><span>문항 ${f.length}</span><span>파일 ${files}</span>`;
+  const q=$('q').value.trim();
+  if(!names.includes(cur)) cur=names[0]||null;
+  $('unis').innerHTML=names.map(n=>`<button class="uni" data-u="${esc(n)}" aria-current="${n===cur}">${esc(n)}<span class="n">${by[n].length}</span></button>`).join('');
+  const on=$('unis').querySelector('[aria-current="true"]');
+  if(on) on.scrollIntoView({block:'nearest',inline:'center'});
+  // 검색어가 있으면 일치하는 대학 전부 펼침, 없으면 선택한 대학만
+  const show=q?names:(cur?[cur]:[]);
+  if(!show.length){$('main').innerHTML='<div class="empty">조건에 맞는 문항이 없습니다. 검색어나 연도를 바꿔 보세요.</div>';return}
+  $('main').innerHTML=show.map(n=>{
+    const g={};by[n].forEach(d=>(g[d.y+'|'+d.k]=g[d.y+'|'+d.k]||[]).push(d));
+    const keys=Object.keys(g).sort((a,b)=>b.localeCompare(a));
+    return `<section class="block"><h2>${esc(n)} <small>${keys.length}개 시험 · ${by[n].length}문항</small></h2>`+
+      keys.map(key=>{const [y,k]=key.split('|');return `<div class="yr"><div class="lab"><b>${y}</b><span class="kind ${k==='모의논술'?'m':'s'}">${k}</span></div><div class="items">`+
+        g[key].map(d=>`<div class="item"><span class="t">${esc(d.l||'공통')}</span><span class="acts">${btn(d.q,d.qe,'q','문제')}${btn(d.a,d.ae,'a','해설')}</span></div>`).join('')+'</div></div>'}).join('')+'</section>';
+  }).join('');
+}
+$('unis').addEventListener('click',e=>{const b=e.target.closest('.uni');if(!b)return;cur=b.dataset.u;$('q').value='';render();try{localStorage.setItem('uni',cur)}catch(_){}
+  const top=$('main').getBoundingClientRect().top+scrollY-(matchMedia('(max-width:760px)').matches?$('unis').offsetHeight+8:12);
+  if(scrollY>top) scrollTo({top,behavior:'smooth'})});
+['q','year','kind'].forEach(id=>$(id).addEventListener('input',render));
+fetch('/nonsul-data.json').then(r=>r.json()).then(d=>{
+  DATA=d;
+  [...new Set(d.map(x=>x.y))].sort().reverse().forEach(y=>$('year').insertAdjacentHTML('beforeend',`<option>${y}</option>`));
+  try{cur=localStorage.getItem('uni')}catch(_){}
+  render();
+}).catch(()=>{$('main').innerHTML='<div class="empty">목록 파일을 불러오지 못했습니다. 페이지를 새로고침해 주세요.</div>'});
+</script>
+</body>
+</html>
