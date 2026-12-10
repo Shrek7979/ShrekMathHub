@@ -12,6 +12,7 @@ import newsShot from '@/assets/sites/news.jpg'
 import squareShot from '@/assets/sites/square.jpg'
 import zeropangShot from '@/assets/sites/zeropang.jpg'
 import atelierShot from '@/assets/sites/atelier.jpg'
+import pwwShot from '@/assets/sites/pww.jpg'
 
 type Site = { href: string; icon: string; name: string; desc: string; shot: StaticImageData; className: string }
 
@@ -75,6 +76,14 @@ const SITES: Site[] = [
     desc: '그린소리가 담은 카페 · 공간 · 여행의 기록',
     shot: greensoriShot,
     className: 'from-emerald-600 to-teal-500',
+  },
+  {
+    href: SITE.pwwUrl,
+    icon: '📐',
+    name: 'Proof without Word',
+    desc: '말 없이 그림으로 보는 증명 · 23개 주제 244개 그림 증명',
+    shot: pwwShot,
+    className: 'from-slate-900 to-blue-700',
   },
   // ↓ 수학 게임
   {
