@@ -27,7 +27,7 @@ export const SITE = {
   /** 수학 아틀리에 — 중1~3 교과 개념별 게임과 학년 무관 두뇌 챌린지를 모은 게임 도서관 */
   mathAtelierUrl: 'https://math-game-arcade.vercel.app/',
   /** Proof without Word — 그림 한 장으로 보이는 증명 모음 (23개 주제 · 244개 그림 증명) */
-  pwwUrl: 'https://shrek7979.github.io/pww/',
+  pwwUrl: 'https://proof-without-word.vercel.app/',
   /** 개인정보처리방침 등에 적는 문의처 (관리자 이메일) */
   contactEmail: 'heopx114@gmail.com',
   /** Supabase 무료 요금제 기준 (요금제를 바꾸면 고치기) */
