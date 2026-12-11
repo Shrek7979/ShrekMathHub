@@ -33,6 +33,9 @@ export function Footer() {
           <a href={SITE.hunterShrekMathUrl} target="_blank" rel="noopener noreferrer" className="hover:text-slate-800">
             오개념 진단 · 헌터들의 수학몰 ↗
           </a>
+          <a href={SITE.giftedMathMallUrl} target="_blank" rel="noopener noreferrer" className="hover:text-slate-800">
+            영재학교 2단계 · 영재들의 수학몰 ↗
+          </a>
           <a href={SITE.nonsulBankUrl} target="_blank" rel="noopener noreferrer" className="hover:text-slate-800">
             대학별 논술 기출 · 수리논술 아카이브 ↗
           </a>

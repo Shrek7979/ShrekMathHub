@@ -7,6 +7,7 @@ import greensoriShot from '@/assets/sites/greensori.jpg'
 import killerShot from '@/assets/sites/killer.jpg'
 import rookieShot from '@/assets/sites/rookie.jpg'
 import hunterShot from '@/assets/sites/hunter.jpg'
+import giftedShot from '@/assets/sites/gifted.jpg'
 import nonsulShot from '@/assets/sites/nonsul.jpg'
 import newsShot from '@/assets/sites/news.jpg'
 import squareShot from '@/assets/sites/square.jpg'
@@ -60,6 +61,14 @@ const SITES: Site[] = [
     desc: '공통수학1 풀이 속 오개념을 찾아 포획하는 진단 게임',
     shot: hunterShot,
     className: 'from-emerald-900 to-orange-500',
+  },
+  {
+    href: SITE.giftedMathMallUrl,
+    icon: '🏆',
+    name: '영재들의 수학몰',
+    desc: '영재학교·과학고 2단계 기출 179문항 · 창작 문항과 해설 · 100분 실전 시험지',
+    shot: giftedShot,
+    className: 'from-blue-800 to-amber-400',
   },
   {
     href: SITE.nonsulBankUrl,

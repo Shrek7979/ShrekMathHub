@@ -14,6 +14,8 @@ export const SITE = {
   rookieShrekMathUrl: 'https://rookieshrekmath.vercel.app/',
   /** 헌터들의 수학몰 — 공통수학1 풀이 속에 숨은 오개념을 찾아 포획하는 진단 게임 */
   hunterShrekMathUrl: 'https://huntershrekmath.vercel.app/',
+  /** 영재들의 수학몰 — 영재학교·과학고 2단계 수학 기출 179문항과 창작 문항을 해설과 함께 풀기 */
+  giftedMathMallUrl: 'https://gifted-math-mall.vercel.app/',
   /** 수리논술 아카이브 — 2020~2027 대학별 모의·수시 논술 문제와 해설 PDF 모음 (이 사이트의 /nonsul, public/nonsul.html) */
   nonsulBankUrl: 'https://shrekmath-hub.vercel.app/nonsul',
   /** ShrekMath Game — 한 판 1분짜리 중고등 수학 게임 모음 (징검다리·두더지·그래프 사진관 등) */

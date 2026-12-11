@@ -19,6 +19,7 @@ export default function LinksPage() {
             <LinkCard name="킬러들의 수학몰" url={SITE.killerShrekMathUrl} desc="수능 킬러 문항 분석 · 대학별 수리논술 · 일본 대학 입시 수학" />
             <LinkCard name="루키들의 수학몰" url={SITE.rookieShrekMathUrl} desc="고1·고3 학력평가와 평가원 기출의 2~3점 문항을 시험처럼 풀고 바로 채점" />
             <LinkCard name="헌터들의 수학몰" url={SITE.hunterShrekMathUrl} desc="중학교·공통수학1·2 풀이 속에 숨은 오개념 270마리를 찾아 포획 · 틀린 줄 조준 → 정체 → 바른 풀이 → 확인 문제" />
+            <LinkCard name="영재들의 수학몰" url={SITE.giftedMathMallUrl} desc="영재학교·과학고 2단계 수학 기출 179문항(2021~2026)과 창작 문항을 해설과 함께 · 학교·연도·영역별로 풀고 100분 실전 시험지까지" />
             <LinkCard name="수리논술 아카이브" url={SITE.nonsulBankUrl} desc="2020~2027 대학별 모의·수시 논술 문제와 해설 PDF를 대학·연도별로 찾아 바로 내려받기 (49개 대학)" />
             <LinkCard name="Proof without Word" url={SITE.pwwUrl} desc="원의 넓이 · 피타고라스 정리 · 수열의 합 등 23개 주제를 말 없이 그림 한 장으로 보여 주는 증명 244개" />
             <LinkCard name="ShrekMath Game" url={SITE.gameUrl} desc="한 판 1분! 쉽고 짧은 중고등 수학 게임 20여 종 (징검다리·두더지·그래프 사진관 등)" />
